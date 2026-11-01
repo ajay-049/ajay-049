@@ -1,84 +1,85 @@
-# 👋 Hi, I'm Ajay Gupta
+# Hi, I'm Ajay Gupta
 
-🚀 Cloud & DevOps Enthusiast | AWS | Docker | CI/CD | Linux
+**Linux Infrastructure & DevOps Engineer** · Noida, India
 
----
-
-## 💡 About Me
-
-I’m a Cloud & DevOps-focused engineer with 2+ years of hands-on experience in IT systems, infrastructure troubleshooting, and production environments.
-
-I enjoy building automated systems, solving real-world deployment problems, and working with cloud technologies.
-
-Recently, I have been focused on:
-
-* Automating deployments using CI/CD pipelines
-* Containerizing applications using Docker
-* Deploying applications on AWS & Azure
-* Writing Bash scripts for system automation
+I manage production Linux infrastructure at a CPaaS/SMS platform company — Nginx load balancing, Zero Trust firewall, MySQL DBA, Bash automation, server migrations, and Prometheus+Grafana observability. On the side, I build and ship cloud projects on AWS and Azure.
 
 ---
 
-## 🔥 What I’m Currently Doing
+## What I Work With
 
-* 🚀 Building DevOps projects (CI/CD, Docker, Cloud)
-* 🧠 Learning Bash scripting & automation
-* ☁️ Working with AWS (S3, EC2, CloudFront, IAM)
-* 📦 Exploring container-based deployments
+**Linux & Security**
+`Ubuntu` `Nginx (LB, SSL, Reverse Proxy)` `nftables` `iptables` `Fail2Ban` `SSH Hardening` `sysctl tuning` `PAM limits` `tcpdump` `tshark`
 
----
+**Cloud & IaC**
+`AWS (EC2, S3, CloudFront, IAM, EBS, Lambda)` `Azure (Static Web Apps)` `Terraform`
 
-## 🛠️ Tech Stack
+**DevOps & CI/CD**
+`Docker` `Docker Compose` `GitHub Actions` `Multi-Stage Builds` `Docker Hub`
 
-**Cloud:** AWS, Azure
-**DevOps:** Docker, GitHub Actions (CI/CD)
-**OS:** Linux (Ubuntu), Windows
-**Scripting:** Bash, Python (basic)
-**Version Control:** Git, GitHub
-**Networking:** DNS, TCP/IP, VPC basics
+**Monitoring & Database**
+`Prometheus` `Grafana` `Node Exporter` `MySQL (DBA, tuning, access control)`
 
----
-
-## 🚀 Featured Projects
-
-### 🔹 CI/CD Pipeline with AWS & Docker
-
-* Automated deployment using GitHub Actions
-* Multi-stage Docker build (Node + Nginx)
-* Deployment to AWS / Azure
-* Reduced deployment time to minutes
+**Scripting**
+`Bash` `Python` `Cron` `flock` `logrotate`
 
 ---
 
-### 🔹 Bash DevOps Scripts
+## Production Work (Swift Labs)
 
-* System monitoring scripts (CPU, RAM, Disk)
-* Backup automation scripts
-* Log analysis tools
+Things I've actually built and run in production:
 
----
-
-### 🔹 Internal Project Management System
-
-* Built full-stack application using PHP & MySQL
-* File management with role-based access control
-* Used by 80+ users in production
-
- 
+- **Nginx load balancer** — round-robin across 6 DLR service replicas, SSL/TLS termination, IP whitelisting
+- **Zero Trust firewall** — nftables config-file-based, reboot-persistent; iptables rate limiting with custom chains
+- **Bash automation suite** — vendor sync (API→MySQL), PID-locked service management for 30+ instances, 5-min IP sync cron
+- **OS performance tuning** — sysctl TCP buffers, PAM nofile/nproc, MySQL max_connections 151→5000
+- **Full server migration** — DB backup, transfer, new server provisioning with zero data loss
+- **SSH hardening** — dual-port migration (22/2232) across 3 production servers, key-based auth, brute-force rate limiting
+- **Dynamic firewall webhook** — SMPP_CLIENTS iptables chain with automated IP sync (port 9000)
+- **Prometheus + Grafana** — metric collection, external API endpoint health monitoring
 
 ---
 
-## 📫 Connect with Me
+## Projects
 
-* 🔗 LinkedIn: https://www.linkedin.com/in/ajgupta01/
-* 💻 GitHub: https://github.com/ajay-049
+### [Pdfora](https://pdfora.com) — Live SaaS Product
+> Azure Static Web Apps · Docker · GitHub Actions · React · TypeScript · Nginx
 
----
-
-## 🎯 Goal
-
-To become a skilled Cloud & DevOps Engineer and build scalable, automated systems that solve real-world problems.
+PDF tools platform — multi-stage Docker build (21MB image). Full CI/CD: git push → Docker Hub → Azure deploy in under 2 minutes. Live at pdfora.com.
 
 ---
 
-⭐ Always learning. Always building.
+### 3-Tier App on AWS — Terraform + Docker + Prometheus
+> AWS EC2 · Terraform · Docker Compose · Prometheus · Grafana · Node Exporter · GitHub Actions
+
+Provisioned EC2 via Terraform IaC, deployed 6-container stack with Docker Compose, full Prometheus + Grafana observability (Dashboards as Code). Debugged 5 real production failures end-to-end: OOM crash, volume mount, DB schema injection, DNS misconfiguration, HTTPS bypass.
+
+---
+
+### AWS S3 + CloudFront — Secure Static Hosting
+> S3 · CloudFront · OAC · IAM · GitHub Actions · HTTPS
+
+Private S3 + CloudFront CDN with Origin Access Control. HTTPS enforced. GitHub Actions auto-deploys and cache-invalidates on every push. Zero manual steps.
+
+---
+
+### AI Log Analyzer
+> Python · Gemini API · Linux
+
+AI-powered Linux log analysis tool — identifies root cause and suggests remediation from server logs. Targeting AWS Lambda deployment.
+
+---
+
+## Certifications
+
+- Python — HackerRank
+- AZ-900 Azure Fundamentals *(in progress)*
+- AWS Solutions Architect Associate *(pursuing)*
+
+---
+
+## Connect
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ajgupta01-blue?style=flat&logo=linkedin)](https://linkedin.com/in/ajgupta01)
+[![GitHub](https://img.shields.io/badge/GitHub-ajay--049-black?style=flat&logo=github)](https://github.com/ajay-049)
+[![Pdfora](https://img.shields.io/badge/Live_Product-pdfora.com-green?style=flat)](https://pdfora.com)
