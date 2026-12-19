@@ -1,21 +1,24 @@
 # Hi, I'm Ajay Gupta
 
-**Linux Infrastructure & DevOps Engineer** · Noida, India
+**Linux & DevOps Engineer** · Noida, India · Open to work (immediate joiner)
 
-I manage production Linux infrastructure at a CPaaS/SMS platform company — Nginx load balancing, Zero Trust firewall, MySQL DBA, Bash automation, server migrations, and Prometheus+Grafana observability. On the side, I build and ship cloud projects on AWS and Azure.
+I build and run Linux infrastructure and cloud/DevOps pipelines. At Swift Labs Tech I managed production servers for a CPaaS/SMS platform: Nginx load balancing, a Zero Trust firewall, MySQL tuning, Bash automation, server migrations and Prometheus + Grafana monitoring. Alongside, I build end-to-end projects on AWS, Kubernetes and DevSecOps pipelines.
+
+**Open to:** Linux Administrator · DevOps Engineer · Cloud Support · Junior SRE
+**Locations:** Noida · Gurugram · Pune · Mumbai · Bengaluru · Hyderabad · Remote
 
 ---
 
 ## What I Work With
 
 **Linux & Security**
-`Ubuntu` `Nginx (LB, SSL, Reverse Proxy)` `nftables` `iptables` `Fail2Ban` `SSH Hardening` `sysctl tuning` `PAM limits` `tcpdump` `tshark`
+`Ubuntu` `Nginx (LB, SSL, Reverse Proxy)` `nftables` `iptables` `Fail2Ban` `SSH Hardening` `sysctl tuning` `PAM limits` `tcpdump` `tshark` `Trivy` `Bandit`
 
 **Cloud & IaC**
-`AWS (EC2, S3, CloudFront, IAM, EBS, Lambda)` `Azure (Static Web Apps)` `Terraform`
+`AWS (EC2, S3, CloudFront, IAM, EBS, Lambda)` `Azure (Static Web Apps, VNet)` `Terraform`
 
 **DevOps & CI/CD**
-`Docker` `Docker Compose` `GitHub Actions` `Multi-Stage Builds` `Docker Hub`
+`Docker` `Docker Compose` `Kubernetes (Minikube)` `Jenkins` `GitHub Actions` `Docker Hub` `SBOM (CycloneDX)`
 
 **Monitoring & Database**
 `Prometheus` `Grafana` `Node Exporter` `MySQL (DBA, tuning, access control)`
@@ -25,54 +28,72 @@ I manage production Linux infrastructure at a CPaaS/SMS platform company — Ngi
 
 ---
 
-## Production Work (Swift Labs)
+## Production Work (Swift Labs, 2026)
 
-Things I've actually built and run in production:
+Things I built and ran in production:
 
-- **Nginx load balancer** — round-robin across 6 DLR service replicas, SSL/TLS termination, IP whitelisting
-- **Zero Trust firewall** — nftables config-file-based, reboot-persistent; iptables rate limiting with custom chains
-- **Bash automation suite** — vendor sync (API→MySQL), PID-locked service management for 30+ instances, 5-min IP sync cron
-- **OS performance tuning** — sysctl TCP buffers, PAM nofile/nproc, MySQL max_connections 151→5000
-- **Full server migration** — DB backup, transfer, new server provisioning with zero data loss
-- **SSH hardening** — dual-port migration (22/2232) across 3 production servers, key-based auth, brute-force rate limiting
-- **Dynamic firewall webhook** — SMPP_CLIENTS iptables chain with automated IP sync (port 9000)
-- **Prometheus + Grafana** — metric collection, external API endpoint health monitoring
+- **Nginx load balancer**: round-robin across 6 DLR service replicas, SSL/TLS termination, IP whitelisting; 20-router upstream (least_conn) for SMS routing
+- **Zero Trust firewall**: nftables config-file-based and reboot-persistent; iptables rate limiting with custom chains
+- **Bash automation suite**: vendor sync (API to MySQL), PID-locked service management for 20+ instances, 5-minute IP sync cron
+- **OS performance tuning**: sysctl TCP buffers, PAM nofile/nproc, MySQL max_connections 151 to 5000
+- **Multi-server migration**: moved services from a central server to dedicated core servers; provisioned new servers from scratch with zero data loss
+- **SSH hardening**: dual-port setup (22/2232) across 3 production servers, key-based auth, brute-force rate limiting
+- **Dynamic firewall webhook**: SMPP_CLIENTS iptables chain with automated IP sync (port 9000)
+- **Disaster recovery**: restored a live Ubuntu 24.04 server after an /etc directory wipe with zero downtime
+- **Prometheus + Grafana**: metric collection and external API endpoint health monitoring
 
 ---
 
 ## Projects
 
-### [Pdfora](https://pdfora.com) — Live SaaS Product
-> Azure Static Web Apps · Docker · GitHub Actions · React · TypeScript · Nginx
+### InfraPulse: Containerized 3-Tier Monitor with Automated DevSecOps
+> Docker · Terraform · AWS EC2 · Jenkins · GitHub Actions · Trivy · Bandit · Nginx · FastAPI · MySQL
 
-PDF tools platform — multi-stage Docker build (21MB image). Full CI/CD: git push → Docker Hub → Azure deploy in under 2 minutes. Live at pdfora.com.
+- 3-tier app (FastAPI, MySQL 8.0, Nginx) with non-root containers, healthchecks, persistent volumes and a Prometheus `/metrics` endpoint
+- AWS EC2 provisioned and hardened with Terraform: IMDSv2 enforced, encrypted EBS, admin-only SSH CIDR
+- Dual CI/CD: Declarative Jenkinsfile (GitHub webhook, rollback tags) and GitHub Actions, deploying over SSH behind Nginx with Let's Encrypt SSL
+- 5-gate DevSecOps pipeline: Trivy (filesystem, IaC, secrets, image gate on HIGH/CRITICAL), Bandit SAST and CycloneDX SBOM; remediated dependency, Dockerfile and Terraform findings down to 0 fixable HIGH/CRITICAL CVEs
 
 ---
 
-### 3-Tier App on AWS — Terraform + Docker + Prometheus
+### LinkPulse: Kubernetes Deployment
+> Kubernetes · Minikube · Docker · FastAPI
+
+FastAPI service and web app on Kubernetes: namespaces, ReplicaSets, rolling updates with rollbacks and CoreDNS service discovery; debugged ImagePullBackOff and pod failures hands-on. Next: ConfigMaps, Secrets and persistent volumes.
+
+---
+
+### 3-Tier App on AWS: Terraform + Docker + Prometheus
 > AWS EC2 · Terraform · Docker Compose · Prometheus · Grafana · Node Exporter · GitHub Actions
 
-Provisioned EC2 via Terraform IaC, deployed 6-container stack with Docker Compose, full Prometheus + Grafana observability (Dashboards as Code). Debugged 5 real production failures end-to-end: OOM crash, volume mount, DB schema injection, DNS misconfiguration, HTTPS bypass.
+Provisioned EC2 via Terraform, deployed a 6-container stack with Docker Compose, and built full Prometheus + Grafana observability (Dashboards as Code). Debugged 5 real production failures end-to-end: OOM crash, volume mount, DB schema injection, DNS misconfiguration, HTTPS bypass.
 
 ---
 
-### AWS S3 + CloudFront — Secure Static Hosting
+### AWS S3 + CloudFront: Secure Static Hosting
 > S3 · CloudFront · OAC · IAM · GitHub Actions · HTTPS
 
-Private S3 + CloudFront CDN with Origin Access Control. HTTPS enforced. GitHub Actions auto-deploys and cache-invalidates on every push. Zero manual steps.
+Private S3 + CloudFront CDN with Origin Access Control and HTTPS enforced. GitHub Actions deploys and invalidates the cache on every push, with zero manual steps.
 
 ---
 
 ### AI Log Analyzer
-> Python · Gemini API · Linux
+> Python · AWS Lambda · Gemini API · Twilio
 
-AI-powered Linux log analysis tool — identifies root cause and suggests remediation from server logs. Targeting AWS Lambda deployment.
+Serverless log analysis: reads Linux syslog, sends ERROR patterns to the Gemini API for root cause and remediation, and delivers a WhatsApp alert via Twilio.
+
+---
+
+### Earlier project: Pdfora (retired)
+> Azure Static Web Apps · Docker · GitHub Actions · React · TypeScript · Nginx
+
+PDF tools platform with a 21MB multi-stage Docker image and git push to Docker Hub to Azure deploy in under 2 minutes. The live site has since been retired.
 
 ---
 
 ## Certifications
 
-- Python — HackerRank
+- Python: HackerRank
 - AZ-900 Azure Fundamentals *(in progress)*
 - AWS Solutions Architect Associate *(pursuing)*
 
@@ -82,4 +103,4 @@ AI-powered Linux log analysis tool — identifies root cause and suggests remedi
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ajgupta01-blue?style=flat&logo=linkedin)](https://linkedin.com/in/ajgupta01)
 [![GitHub](https://img.shields.io/badge/GitHub-ajay--049-black?style=flat&logo=github)](https://github.com/ajay-049)
-[![Pdfora](https://img.shields.io/badge/Live_Product-pdfora.com-green?style=flat)](https://pdfora.com)
+[![Email](https://img.shields.io/badge/Email-Ajaygupta805288%40gmail.com-red?style=flat&logo=gmail)](mailto:Ajaygupta805288@gmail.com)
