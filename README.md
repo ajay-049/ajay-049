@@ -101,6 +101,6 @@ PDF tools platform with a 21MB multi-stage Docker image and git push to Docker H
 
 ## Connect
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-ajgupta01-blue?style=flat&logo=linkedin)](https://linkedin.com/in/ajgupta01)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ajgupta01-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/ajaygupta-devops/)
 [![GitHub](https://img.shields.io/badge/GitHub-ajay--049-black?style=flat&logo=github)](https://github.com/ajay-049)
 [![Email](https://img.shields.io/badge/Email-Ajaygupta805288%40gmail.com-red?style=flat&logo=gmail)](mailto:Ajaygupta805288@gmail.com)
